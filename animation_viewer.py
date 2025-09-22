@@ -36,6 +36,15 @@ walk_up_frame_rects = [
     (1600, 600, 180, 268),
 ]
 
+walk_down_frame_rects = [
+    # (x, y, w, h)
+    (0, 920, 170, 260),
+    (330, 920, 180, 265),
+    (650, 920, 160, 270),
+    (960, 920, 175, 260),
+    (1280, 920, 180, 265),
+    (1620, 920, 180, 268),
+]
 
 def walk_right():
     right_frame = 0
@@ -72,16 +81,25 @@ def walk_up():
             boy.clip_draw(fx, fy, fw, fh, 400, 280, fw * 2, fh * 2)
             update_canvas()
             up_frame = (up_frame + 1) % 6
-            delay(0.5)
+            delay(0.25)
     pass
 
 
 def walk_down():
+    down_frame = 0
+    for i in range(5):
+        for j in range(6):
+            clear_canvas()
+            fx, fy, fw, fh = walk_down_frame_rects[down_frame]
+            boy.clip_draw(fx, fy, fw, fh, 400, 280, fw * 2, fh * 2)
+            update_canvas()
+            down_frame = (down_frame + 1) % 6
+            delay(0.5)
     pass
 
 
 while True:
     # walk_right(), delay(1)
     # walk_left(), delay(1)
-    walk_up(), delay(1)
+    # walk_up(), delay(1)
     walk_down(), delay(1)
