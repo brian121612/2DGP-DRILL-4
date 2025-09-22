@@ -99,7 +99,7 @@ def walk_down():
 
 
 while True:
-    # walk_right(), delay(1)
-    # walk_left(), delay(1)
-    # walk_up(), delay(1)
+    walk_right(), delay(1)
+    walk_left(), delay(1)
+    walk_up(), delay(1)
     walk_down(), delay(1)
