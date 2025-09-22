@@ -6,12 +6,43 @@ boy = load_image('guy_walk.png')
 # 1,790 x 1,190
 # 298 x 297
 
-frame = 0
-for x in range(0,800,10):
-    clear_canvas()
-    boy.clip_draw(frame*298,297,298,297,x+50,297,200,200)
-    update_canvas()
-    frame = (frame + 1) % 6
-    delay(0.1)
+walk_right_frame_rects = [
+    # (x, y, w, h)
+    (10, 300, 180, 260),
+    (330, 300, 170, 265),
+    (650, 300, 160, 270),
+    (960, 300, 175, 260),
+    (1280, 300, 165, 265),
+    (1600, 300, 172, 268),
+]
 
-close_canvas()
+
+def walk_right():
+    right_frame = 0
+    for x in range(5):
+        clear_canvas()
+        fx, fy, fw, fh = walk_right_frame_rects[right_frame]
+        boy.clip_draw(fx, fy, fw, fh, 400, 300, fw * 2, fh * 2)
+        update_canvas()
+        right_frame = (right_frame + 1) % 6
+        delay(0.5)
+    pass
+
+
+def walk_left():
+    pass
+
+
+def walk_up():
+    pass
+
+
+def walk_down():
+    pass
+
+
+while True:
+    walk_right()
+    walk_left()
+    walk_up()
+    walk_down()
